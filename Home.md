@@ -18,8 +18,9 @@
 |  PUT |  `/admin/category/update`  |  json  |  [admin]카테고리명 수정  |
 |  DELETE |  `/admin/category/delete/<categoryNum>`  |  json  |  [admin]categoryNum에 해당되는 카테고리 삭제  |
 |  GET  |  `/quiz/`  |  json  |  문제 전체 조회  |
-|  GET  |  `/quiz/category`  |  json  |  카테고리 전체 조회  |
-|  GET  |  `/quiz/<quizNum>`  |  json  |  문제 개별 조회  |
+|  GET  |  `/quiz/category`  |  json  |  전체 카테고리 조회  |
+|  GET  |  `/quiz/category/<categoryNum>`  |  json  |  카테고리 별 문제 조회  |
+|  GET  |  `/quiz/<quizNum>`  |  json  |  개별 문제 조회  |
 |  POST |  `/quiz/create`  |  json  |  문제 생성  |
 |  PUT |  `/quiz/update`  |  json  |  문제 내용 수정  |
 |  DELETE |  `/quiz/delete/<quizNum>`  |  json  |  quizNum에 해당되는 문제 삭제  |
