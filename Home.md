@@ -4,8 +4,8 @@
 | 메서드| 요청 URL | 출력 포맷 | 설명 |
 |:--:   |:--    |:--:    |:--   |
 |  GET  |  `/admin/users`  |  json  |  가입한 전체 회원의 모든 정보 호출 |
-|  GET  |  `/admin/users/<username>`  |  json  |  user_info의 테이블의 username값에 해당하는 데이터 호출 |
-|  GET  |  `/admin/category`  |  json  |  category테이블의 categoryNum, categoryName값에 해당하는 데이터 호출 |
+|  GET  |  `/admin/users/<username>`  |  json  |  username에 해당하는 회원 권한 조회 |
+|  GET  |  `/admin/category`  |  json  |  전체 카테고리 조회 |
 |  POST |  `/admin/category/create`  |  json  |  카테고리 추가  |
 |  PUT |  `/admin/category/update`  |  json  |  카테고리명 수정  |
 |  DELETE |  `/admin/category/delete/<categoryNum>`  |  json  |  categoryNum에 해당되는 카테고리 삭제  |
@@ -13,8 +13,8 @@
 | 메서드| 요청 URL | 출력 포맷 | 설명 |
 |:--:   |:--    |:--:    |:--   |
 |  POST  |  `/signup`  |  json  |  username, password, nickname을 활용하여 회원가입 |
-|  GET  |  `/users/me`  |  json  |  로그인한 회원(본인)의 username과 권한(admin/user)에 해당하는 데이터 호출 |
-|  GET  |  `/users/ranking`  |  json  |  totalScore를 내림차순으로 정렬한 회원들의 username,totalScore에 해당하는 데이터 호출 |
+|  GET  |  `/users/me`  |  json  |  로그인한 회원(본인)의 권한(admin/user) 조회 |
+|  GET  |  `/users/ranking`  |  json  |  전체 회원들의 점수 랭킹 조회 |
 
 ## 1-2. Quiz Service
 | 메서드 | 요청 URL | 출력 포맷 | 설명 |
