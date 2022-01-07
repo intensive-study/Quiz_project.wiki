@@ -7,7 +7,7 @@
 |  PUT  |  `/admin/activate/<username>`  |  json  |  [admin]pathvariable로 전달된 유저 활성화 |
 |  PUT  |  `/admin/deactivate/<username>`  |  json  |  [admin]pathvariable로 전달된 유저 비활성화 |
 |  POST  |  `/signup`  |  json  |  username, password, nickname을 활용하여 회원가입 |
-|  GET  |  `/users/me`  |  json  |  로그인한 회원(본인)의 권한(admin/user) 조회 |
+|  GET  |  `/users/me`  |  json  |  로그인한 회원(본인)의 정보 조회 |
 |  GET  |  `/users/ranking`  |  json  |  전체 회원들의 점수 랭킹 조회 |
 
 ## 1-2. Quiz Service
