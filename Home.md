@@ -1,17 +1,9 @@
 # 1. API 기본정보
 ## 1-1. User Service
-### 1-1-(1). Admin 관리자 권한
 | 메서드| 요청 URL | 출력 포맷 | 설명 |
 |:--:   |:--    |:--:    |:--   |
-|  GET  |  `/admin/users`  |  json  |  가입한 전체 회원의 모든 정보 호출 |
-|  GET  |  `/admin/users/<username>`  |  json  |  username에 해당하는 회원 권한 조회 |
-|  GET  |  `/admin/category`  |  json  |  전체 카테고리 조회 |
-|  POST |  `/admin/category/create`  |  json  |  카테고리 추가  |
-|  PUT |  `/admin/category/update`  |  json  |  카테고리명 수정  |
-|  DELETE |  `/admin/category/delete/<categoryNum>`  |  json  |  categoryNum에 해당되는 카테고리 삭제  |
-### 1-1-(2). User 회원 권한
-| 메서드| 요청 URL | 출력 포맷 | 설명 |
-|:--:   |:--    |:--:    |:--   |
+|  GET  |  `/admin/users`  |  json  |  [admin]가입한 전체 회원의 모든 정보 호출 |
+|  GET  |  `/admin/users/<username>`  |  json  |  [admin]username에 해당하는 회원 권한 조회 |
 |  POST  |  `/signup`  |  json  |  username, password, nickname을 활용하여 회원가입 |
 |  GET  |  `/users/me`  |  json  |  로그인한 회원(본인)의 권한(admin/user) 조회 |
 |  GET  |  `/users/ranking`  |  json  |  전체 회원들의 점수 랭킹 조회 |
@@ -19,6 +11,10 @@
 ## 1-2. Quiz Service
 | 메서드 | 요청 URL | 출력 포맷 | 설명 |
 |:--:   |:--    |:--:    |:--   |
+|  GET  |  `/admin/category`  |  json  |  [admin]전체 카테고리 조회 |
+|  POST |  `/admin/category/create`  |  json  |  [admin]카테고리 추가  |
+|  PUT |  `/admin/category/update`  |  json  |  [admin]카테고리명 수정  |
+|  DELETE |  `/admin/category/delete/<categoryNum>`  |  json  |  [admin]categoryNum에 해당되는 카테고리 삭제  |
 |  GET  |  `/quiz/`  |  json  |  문제 전체 조회  |
 |  GET  |  `/quiz/category`  |  json  |  카테고리 전체 조회  |
 |  GET  |  `/quiz/<quizNum>`  |  json  |  문제 개별 조회  |
