@@ -421,7 +421,6 @@ categoryNum에 해당하는 값이 없을 때, 공통 오류 처리 3에 따라 
 
 | 요청 변수명  |  타입   | 필수 여부 | 기본값 | 설명                   |
 | :----------: | :-----: | :-------: | :----: | :--------------------- |
-|   quizNum    |  Long   |     Y     |        | 퀴즈 식별자            |
 | categoryNum  |  Long   |     Y     |        | 퀴즈가 소속될 카테고리 |
 |    userId    |  Long   |     Y     |        | 제작자                 |
 |  quizScore   | Integer |     Y     |        | 퀴즈 점수              |
@@ -435,7 +434,6 @@ categoryNum에 해당하는 값이 없을 때, 공통 오류 처리 3에 따라 
 
 ```json
 {
-    "quizNum": 1,
     "categoryNum": 4,
     "userId": 15,
     "quizScore": 5,
