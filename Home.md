@@ -9,6 +9,7 @@
 |  PUT   | `/admin/activate/<username>`   |   json    | [admin]pathvariable로 전달된 유저 활성화         |
 |  PUT   | `/admin/deactivate/<username>` |   json    | [admin]pathvariable로 전달된 유저 비활성화       |
 |  POST  | `/signup`                      |   json    | username, password, nickname을 활용하여 회원가입 |
+|  POST  | `/login`                       |   json    | username, password, nickname을 활용하여 로그인 |
 |  GET   | `/users/me`                    |   json    | 로그인한 회원(본인)의 정보 조회                  |
 |  GET   | `/users/ranking`               |   json    | 전체 회원들의 점수 랭킹 조회                     |
 
@@ -145,8 +146,99 @@ status : 200
 ```
 
 <br/>
+## 2-3. 계정 활성화(관리자 권한)
 
-## 2-1. 카테고리 추가
+### URL: PUT /admin/activate/{username}
+
+### Header
+
+|     항목      |        값        |      설명      |
+| :-----------: | :--------------: | :------------: |
+| Content-Type  | application/json | JSON 형식 사용 |
+| Authorization |       JWT        |      JWT       |
+
+### Request Body
+
+| 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명 |
+| :---------: | :--: | :-------: | :----: | :--- |
+|             |      |           |        |      |
+
+```json
+{
+    "categoryNum": 1
+}
+```
+
+<br/>
+
+### Response
+
+```
+status : 200
+```
+
+### Response Body
+
+| 응답 변수명 | 타입 | 필수 여부 | 기본값 | 설명 |
+| :---------: | :--: | :-------: | :----: | :--- |
+|             |      |           |        |      |
+
+```json
+{
+    
+}
+```
+
+<br/>
+
+## 2-4. 계정 비활성화(관리자 권한)
+
+### URL: PUT /admin/deactivate/{username}
+
+### Header
+
+|     항목      |        값        |      설명      |
+| :-----------: | :--------------: | :------------: |
+| Content-Type  | application/json | JSON 형식 사용 |
+| Authorization |       JWT        |      JWT       |
+
+### Request Body
+
+| 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명 |
+| :---------: | :--: | :-------: | :----: | :--- |
+|             |      |           |        |      |
+|             |      |           |        |      |
+
+```json
+{
+    
+}
+```
+
+<br/>
+
+### Response
+
+```
+status : 201
+```
+
+### Response Body
+
+| 응답 변수명 | 타입 | 필수 여부 | 기본값 | 설명 |
+| :---------: | :--: | :-------: | :----: | :--- |
+|             |      |           |        |      |
+|             |      |           |        |      |
+
+```json
+{
+    
+}
+```
+
+<br/>
+
+## 2-5. 카테고리 추가
 
 ### URL: POST /quiz/category/create
 
@@ -192,7 +284,7 @@ status : 201
 
 <br/>
 
-## 2-2. 카테고리 변경
+## 2-6. 카테고리 변경
 
 ### URL: POST /quiz/category/update
 
@@ -241,7 +333,7 @@ status : 200
 
 <br/>
 
-## 2-3. 카테고리 삭제
+## 2-7. 카테고리 삭제
 
 ### URL: Delete /admin/category/delete/`<categoryNum>`
 
@@ -286,7 +378,7 @@ status : 200
 
 <br/>
 
-## 2-4. 퀴즈 생성
+## 2-8. 퀴즈 생성
 
 ### URL: Post /quiz/create
 
@@ -383,7 +475,7 @@ status : 201
 
 <br/>
 
-## 2-4. 퀴즈 내용 변경
+## 2-9. 퀴즈 내용 변경
 
 ### URL: Post /quiz/update
 
@@ -480,7 +572,7 @@ status : 200
 
 <br/>
 
-## 2-5. 퀴즈 삭제
+## 2-10. 퀴즈 삭제
 
 ### URL: Delete /quiz/delete/`<quizNum>`
 
@@ -527,7 +619,7 @@ status : 200
 
 <br/>
 
-## 2-6. 답안지 제출
+## 2-11. 답안지 제출
 
 ### URL: Post /user/solution
 
