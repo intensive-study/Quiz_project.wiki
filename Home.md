@@ -275,6 +275,18 @@ status : 201
 }
 ```
 
+### 오류 처리 1
+
+동일한 카테고리 이름을 추가하는 경우, “NAME-DUPLICATED-ERR-406”의 NOT_ACCEPTABLE 상태를 반환한다.
+
+```json
+{
+    "status": "NOT_ACCEPTABLE",
+    "code": "NAME-DUPLICATED-ERR-406",
+    "message": "동일한 이름이 존재합니다."
+}
+```
+
 <br/>
 
 ## 2-6. 카테고리 변경
@@ -324,6 +336,14 @@ status : 200
 }
 ```
 
+### 오류 처리 1
+
+categoryNum에 해당하는 값이 없을 때, 공통 오류 처리 3에 따라 “ID-NOT-EXIST-ERR-404”의 NOT_FOUND 상태를 반환한다.
+
+### 오류 처리 2
+
+변경하려는 카테고리 이름이 이미 있거나 request body에서 매개 변수 값이 올바르지 않은 경우, 공통 오류 처리 2에 따라 "NOT-ACCEPTABLE-QUERY-ERR-406”의 NOT_ACCEPTABLE 상태를 반환한다.
+
 <br/>
 
 ## 2-7. 카테고리 삭제
@@ -368,7 +388,13 @@ status : 200
     "category id : 1{#categoryNum} 삭제 완료",
 }
 ```
+### 오류 처리 1
 
+categoryNum에 해당하는 값이 없을 때, 공통 오류 처리 3에 따라 “ID-NOT-EXIST-ERR-404”의 NOT_FOUND 상태를 반환한다.
+
+### 오류 처리 2
+
+변경하려는 카테고리 이름이 이미 있는 경우, 공통 오류 처리 2에 따라 "NOT-ACCEPTABLE-QUERY-ERR-406”의 NOT_ACCEPTABLE 상태를 반환한다.
 <br/>
 
 ## 2-8. 퀴즈 생성
@@ -470,6 +496,13 @@ status : 201
     "choice5": "5. python은 다중 상속을 지원하다."
 }
 ```
+### 오류 처리 1
+
+Method Request body에 필수로 지정된 매개 변수가 없는 경우 “BAD_REQUEST_ARGUMENT-400”의  BAD_REQUEST 상태를 반환한다.
+
+### 오류 처리 2
+
+주어진 categoryNum 또는 userId에 해당되는 값이 없는 경우, 공통 오류 처리 3에 따라 “ID-NOT-EXIST-ERR-404”의 NOT_FOUND 상태를 반환한다.
 
 <br/>
 
@@ -572,6 +605,17 @@ status : 200
     "choice5": "5. python은 다중 상속을 지원하다."
 }
 ```
+### 오류 처리 1
+
+Method Request body에 필수로 지정된 매개 변수가 없는 경우 “BAD_REQUEST_ARGUMENT-400”의  BAD_REQUEST 상태를 반환한다.
+
+### 오류 처리 2
+
+주어진 categoryNum 또는 userId에 해당되는 값이 없는 경우, 공통 오류 처리 3에 따라 “ID-NOT-EXIST-ERR-404”의 NOT_FOUND 상태를 반환한다.
+
+### 오류 처리 3
+
+퀴즈 작성자가 아닌 사용자가 수정하는 경우, 공통 오류 처리 4에 따라 “NON-AUTHORITATIVE-ERR-203”의 NON_AUTHORITATIVE_INFORMATION 상태를 반환한다.
 
 <br/>
 
@@ -616,6 +660,13 @@ status : 200
     "quiz id : 1{#quizNum} 삭제 완료",
 }
 ```
+### 오류 처리 1
+
+주어진 quizNum에 해당되는 값이 없는 경우, 공통 오류 처리 3에 따라 “ID-NOT-EXIST-ERR-404”의 NOT_FOUND 상태를 반환한다.
+
+### 오류 처리 2
+
+퀴즈 작성자가 아닌 사용자가 수정하는 경우, 공통 오류 처리 4에 따라 “NON-AUTHORITATIVE-ERR-203”의 NON_AUTHORITATIVE_INFORMATION 상태를 반환한다.
 
 <br/>
 
@@ -675,3 +726,52 @@ status : 200
 ```
 
 <br/>
+
+# 3. 공통 오류 처리
+### 공통 오류 처리 1
+
+Method Request body에 필수로 지정된 매개 변수가 없는 경우 “BAD_REQUEST_ARGUMENT-400”의  BAD_REQUEST 상태를 반환한다.
+
+```json
+{
+    "status": "BAD_REQUEST",
+    "code": "BAD_REQUEST_ARGUMENT-400",
+    "message": "메소드 호출 시 전달 값이 올바르지 않습니다."
+}
+```
+
+### 공통 오류 처리 2
+
+정상적이지 않은 전달 값을 가지거나 SQL을 수행할 수 없는 경우 “NOT-ACCEPTABLE-QUERY-ERR-406”의  NOT_ACCEPTABLE 상태를 반환한다.
+
+```json
+{
+    "status": "NOT_ACCEPTABLE",
+    "code": "NOT-ACCEPTABLE-QUERY-ERR-406",
+    "message": "해당 명령을 수행할 수 없습니다. (SOL 수행 실패)"
+}
+```
+
+### 공통 오류 처리 3
+
+주어진 ID에 해당하는 값이 없을 때, “ID-NOT-EXIST-ERR-404”의 NOT_FOUND 상태를 반환한다.
+
+```json
+{
+    "status": "NOT_FOUND",
+    "code": "ID-NOT-EXIST-ERR-404",
+    "message": "해당 ID를 가진 데이터가 없습니다."
+}
+```
+
+### 공통 오류 처리 4
+
+퀴즈 작성자가 아닌 사용자가 수정 또는 삭제하는 경우, “NON-AUTHORITATIVE-ERR-203”의 NON_AUTHORITATIVE_INFORMATION 상태를 반환한다.
+
+```json
+{
+    "status": "NON_AUTHORITATIVE_INFORMATION",
+    "code": "NON-AUTHORITATIVE-ERR-203",
+    "message": "수정 / 삭제 권한이 없습니다."
+}
+```
