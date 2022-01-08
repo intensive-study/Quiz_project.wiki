@@ -309,7 +309,7 @@ status : 201
 
 ## 2-7. 카테고리 변경
 
-### URL: POST /quiz/category
+### URL: PUT /quiz/category
 
 ### Request Body
 
@@ -330,7 +330,7 @@ status : 201
 ### Response
 
 ```
-status : 200
+status : 201
 ```
 
 ### Response Body
@@ -545,7 +545,7 @@ Method Request body에 필수로 지정된 매개 변수가 없는 경우 “BAD
 ### Response
 
 ```
-status : 200
+status : 201
 ```
 
 ### Response Body
