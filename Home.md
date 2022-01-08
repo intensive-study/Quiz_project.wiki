@@ -18,16 +18,16 @@
 | 메서드 | 요청 URL                               | 출력 포맷 | 설명                                        |
 | :----: | :------------------------------------- | :-------: | :------------------------------------------ |
 |  GET   | `/admin/category`                      |   json    | [admin]전체 카테고리 조회                   |
-|  POST  | `/admin/category/create`               |   json    | [admin]카테고리 추가                        |
-|  PUT   | `/admin/category/update`               |   json    | [admin]카테고리명 수정                      |
-| DELETE | `/admin/category/delete/<categoryNum>` |   json    | [admin]categoryNum에 해당되는 카테고리 삭제 |
+|  POST  | `/admin/category`                      |   json    | [admin]카테고리 추가                        |
+|  PUT   | `/admin/category`                      |   json    | [admin]카테고리명 수정                      |
+| DELETE | `/admin/category/<categoryNum>`        |   json    | [admin]categoryNum에 해당되는 카테고리 삭제 |
 |  GET   | `/quiz/`                               |   json    | 문제 전체 조회                              |
 |  GET   | `/quiz/category`                       |   json    | 전체 카테고리 조회                          |
 |  GET   | `/quiz/category/<categoryNum>`         |   json    | 카테고리 별 문제 조회                       |
 |  GET   | `/quiz/<quizNum>`                      |   json    | 개별 문제 조회                              |
-|  POST  | `/quiz/create`                         |   json    | 문제 생성                                   |
-|  PUT   | `/quiz/update`                         |   json    | 문제 내용 수정                              |
-| DELETE | `/quiz/delete/<quizNum>`               |   json    | quizNum에 해당되는 문제 삭제                |
+|  POST  | `/quiz`                                |   json    | 문제 생성                                   |
+|  PUT   | `/quiz`                                |   json    | 문제 내용 수정                              |
+| DELETE | `/quiz/<quizNum>`                      |   json    | quizNum에 해당되는 문제 삭제                |
 |  POST  | `/quiz/user/solution`                  |   json    | 문제 풀이 서비스                            |
 
 <br/>
@@ -240,7 +240,7 @@ status : 201
 
 ## 2-5. 카테고리 추가
 
-### URL: POST /quiz/category/create
+### URL: POST /quiz/category
 
 ### Header
 
@@ -286,7 +286,7 @@ status : 201
 
 ## 2-6. 카테고리 변경
 
-### URL: POST /quiz/category/update
+### URL: POST /quiz/category
 
 ### Header
 
@@ -335,7 +335,7 @@ status : 200
 
 ## 2-7. 카테고리 삭제
 
-### URL: Delete /admin/category/delete/`<categoryNum>`
+### URL: Delete /admin/category/`<categoryNum>`
 
 ### Header
 
@@ -380,7 +380,7 @@ status : 200
 
 ## 2-8. 퀴즈 생성
 
-### URL: Post /quiz/create
+### URL: Post /quiz
 
 ### Header
 
@@ -399,11 +399,11 @@ status : 200
 |  quizScore   | Integer |     Y     |        | 퀴즈 점수              |
 | quizContents | String  |     Y     |        | 문제 질문              |
 |  quizAnswer  | String  |     Y     |        | 문제 정답              |
-|   choice1    | String  |     Y     |        | 객관식 1번             |
-|   choice2    | String  |     Y     |        | 객관식 2번             |
-|   choice3    | String  |     Y     |        | 객관식 3번             |
-|   choice4    | String  |     Y     |        | 객관식 4번             |
-|   choice5    | String  |     Y     |        | 객관식 5번             |
+|   choice1    | String  |     N     |        | 객관식 1번             |
+|   choice2    | String  |     N     |        | 객관식 2번             |
+|   choice3    | String  |     N     |        | 객관식 3번             |
+|   choice4    | String  |     N     |        | 객관식 4번             |
+|   choice5    | String  |     N     |        | 객관식 5번             |
 
 ```json
 {
@@ -440,11 +440,11 @@ status : 201
 |   quizScore    | Integer |     Y     |        | 퀴즈 점수      |
 |  quizContents  | String  |     Y     |        | 문제 질문      |
 |   quizAnswer   | String  |     Y     |        | 문제 정답      |
-|    choice1     | String  |     Y     |        | 객관식 1번     |
-|    choice2     | String  |     Y     |        | 객관식 2번     |
-|    choice3     | String  |     Y     |        | 객관식 3번     |
-|    choice4     | String  |     Y     |        | 객관식 4번     |
-|    choice5     | String  |     Y     |        | 객관식 5번     |
+|    choice1     | String  |     N     |        | 객관식 1번     |
+|    choice2     | String  |     N     |        | 객관식 2번     |
+|    choice3     | String  |     N     |        | 객관식 3번     |
+|    choice4     | String  |     N     |        | 객관식 4번     |
+|    choice5     | String  |     N     |        | 객관식 5번     |
 
 ```json
 {
@@ -477,7 +477,7 @@ status : 201
 
 ## 2-9. 퀴즈 내용 변경
 
-### URL: Post /quiz/update
+### URL: Post /quiz
 
 ### Header
 
@@ -496,11 +496,11 @@ status : 201
 |  quizScore   | Integer |     Y     |        | 퀴즈 점수              |
 | quizContents | String  |     Y     |        | 문제 질문              |
 |  quizAnswer  | String  |     Y     |        | 문제 정답              |
-|   choice1    | String  |     Y     |        | 객관식 1번             |
-|   choice2    | String  |     Y     |        | 객관식 2번             |
-|   choice3    | String  |     Y     |        | 객관식 3번             |
-|   choice4    | String  |     Y     |        | 객관식 4번             |
-|   choice5    | String  |     Y     |        | 객관식 5번             |
+|   choice1    | String  |     N     |        | 객관식 1번             |
+|   choice2    | String  |     N     |        | 객관식 2번             |
+|   choice3    | String  |     N     |        | 객관식 3번             |
+|   choice4    | String  |     N     |        | 객관식 4번             |
+|   choice5    | String  |     N     |        | 객관식 5번             |
 
 ```json
 {
@@ -537,11 +537,11 @@ status : 200
 |   quizScore    | Integer |     Y     |        | 퀴즈 점수      |
 |  quizContents  | String  |     Y     |        | 문제 질문      |
 |   quizAnswer   | String  |     Y     |        | 문제 정답      |
-|    choice1     | String  |     Y     |        | 객관식 1번     |
-|    choice2     | String  |     Y     |        | 객관식 2번     |
-|    choice3     | String  |     Y     |        | 객관식 3번     |
-|    choice4     | String  |     Y     |        | 객관식 4번     |
-|    choice5     | String  |     Y     |        | 객관식 5번     |
+|    choice1     | String  |     N     |        | 객관식 1번     |
+|    choice2     | String  |     N     |        | 객관식 2번     |
+|    choice3     | String  |     N     |        | 객관식 3번     |
+|    choice4     | String  |     N     |        | 객관식 4번     |
+|    choice5     | String  |     N     |        | 객관식 5번     |
 
 ```json
 {
@@ -574,7 +574,7 @@ status : 200
 
 ## 2-10. 퀴즈 삭제
 
-### URL: Delete /quiz/delete/`<quizNum>`
+### URL: Delete /quiz/`<quizNum>`
 
 ### Header
 
@@ -607,13 +607,13 @@ status : 200
 
 ### Response Body
 
-| 응답 변수명 |  타입  | 필수 여부 | 기본값 | 설명        |
+| 응답 변수명 |  타입  | 필수 여부 | 기본값 |   설명      |
 | :---------: | :----: | :-------: | :----: | :---------- |
-|   quiz id   | String |     Y     |        | 삭제 메세지 |
+|   quizNum   | String |     Y     |        | 삭제 메세지 |
 
 ```json
 {
-    "quiz id": "quiz id : 1 삭제 완료",
+    "quiz id : 1{#quizNum} 삭제 완료",
 }
 ```
 
