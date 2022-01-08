@@ -71,7 +71,6 @@ status : 201
 | categoryNum  |  Long  |     Y     |        | 카테고리 식별자 |
 | categoryName | String |     Y     |        | 카테고리 이름   |
 
-### Response Body
 
 ```json
 {
