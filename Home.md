@@ -470,7 +470,7 @@ Method Request body에 필수로 지정된 매개 변수가 없는 경우 “BAD
 
 ## 2-9. 퀴즈 내용 변경
 
-### URL: Post /quiz
+### URL: Put /quiz
 
 ### Request Body
 
