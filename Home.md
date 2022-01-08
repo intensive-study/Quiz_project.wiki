@@ -43,6 +43,7 @@ Request body가 필요한 API의 내용을 기록했습니다.
 | Content-Type  | application/json | JSON 형식 사용 |
 | Authorization |       JWT        |      JWT       |
 
+<br/>
 
 ## 2-1. 회원가입
 
