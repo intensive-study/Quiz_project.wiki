@@ -142,16 +142,14 @@ status : 200
 ```
 
 <br/>
+
 ## 2-3. 계정 활성화(관리자 권한)
 
 ### URL: PUT /admin/activate/{username}
 
-### Request Body
-
 <br/>
 
 ### Response
-
 ```
 status : 201
 ```
