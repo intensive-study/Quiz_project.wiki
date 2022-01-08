@@ -395,6 +395,7 @@ categoryNum에 해당하는 값이 없을 때, 공통 오류 처리 3에 따라 
 ### 오류 처리 2
 
 변경하려는 카테고리 이름이 이미 있는 경우, 공통 오류 처리 2에 따라 "NOT-ACCEPTABLE-QUERY-ERR-406”의 NOT_ACCEPTABLE 상태를 반환한다.
+
 <br/>
 
 ## 2-8. 퀴즈 생성
@@ -727,7 +728,7 @@ status : 200
 
 <br/>
 
-# 3. 공통 오류 처리
+# 3. 공통 오류
 ### 공통 오류 처리 1
 
 Method Request body에 필수로 지정된 매개 변수가 없는 경우 “BAD_REQUEST_ARGUMENT-400”의  BAD_REQUEST 상태를 반환한다.
