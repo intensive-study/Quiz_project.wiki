@@ -40,13 +40,6 @@ Request body가 필요한 API의 내용을 기록했습니다.
 
 ### URL: POST /signup
 
-### Header
-
-|     항목      |        값        |      설명      |
-| :-----------: | :--------------: | :------------: |
-| Content-Type  | application/json | JSON 형식 사용 |
-| Authorization |       JWT        |      JWT       |
-
 ### Request Body
 
 | 요청 변수명 |  타입  | 필수 여부 | 기본값 | 설명            |
@@ -269,10 +262,10 @@ status : 201
 
 ### Response Body
 
-| 응답 변수명  |  타입  | 필수 여부 | 기본값 | 설명            |
-| :----------: | :----: | :-------: | :----: | :-------------- |
-| categoryNum  |  Long  |     Y     |        | 카테고리 식별자 |
-| categoryName | String |     Y     |        | 카테고리 이름   |
+| 응답 변수명  |  타입  | 기본값 | 설명            |
+| :----------: | :----: | :----: | :-------------- |
+| categoryNum  |  Long  |        | 카테고리 식별자 |
+| categoryName | String |        | 카테고리 이름   |
 
 
 ```json
@@ -319,10 +312,10 @@ status : 200
 
 ### Response Body
 
-| 응답 변수명  |  타입  | 필수 여부 | 기본값 | 설명            |
-| :----------: | :----: | :-------: | :----: | :-------------- |
-| categoryNum  |  Long  |     Y     |        | 카테고리 식별자 |
-| categoryName | String |     Y     |        | 카테고리 이름   |
+| 응답 변수명  |  타입  | 기본값 | 설명            |
+| :----------: | :----: | :----: | :-------------- |
+| categoryNum  |  Long  |        | 카테고리 식별자 |
+| categoryName | String |        | 카테고리 이름   |
 
 ```json
 {
@@ -366,13 +359,13 @@ status : 200
 
 ### Response Body
 
-| 응답 변수명 |  타입  | 필수 여부 | 기본값 | 설명        |
-| :---------: | :----: | :-------: | :----: | :---------- |
-| category id | String |     Y     |        | 삭제 메세지 |
+| 응답 변수명 |  타입  |  설명        |
+| :---------: | :----: |  :---------- |
+| message     | String |  삭제 메세지 |
 
 ```json
 {
-    "category id": "1 삭제 완료",
+    "category id : 1{#categoryNum} 삭제 완료",
 }
 ```
 
@@ -431,20 +424,20 @@ status : 201
 
 ### Response Body
 
-|  응답 변수명   |  타입   | 필수 여부 | 기본값 | 설명           |
-| :------------: | :-----: | :-------: | :----: | :------------- |
-|    quizNum     |  Long   |     Y     |        | 퀴즈 식별자    |
-|   quizDetail   | Object  |     Y     |        | 퀴즈 세부 정보 |
-| categoryEntity | Object  |     Y     |        | 카테고리 정보  |
-|     userId     |  Long   |     Y     |        | 제작자         |
-|   quizScore    | Integer |     Y     |        | 퀴즈 점수      |
-|  quizContents  | String  |     Y     |        | 문제 질문      |
-|   quizAnswer   | String  |     Y     |        | 문제 정답      |
-|    choice1     | String  |     N     |        | 객관식 1번     |
-|    choice2     | String  |     N     |        | 객관식 2번     |
-|    choice3     | String  |     N     |        | 객관식 3번     |
-|    choice4     | String  |     N     |        | 객관식 4번     |
-|    choice5     | String  |     N     |        | 객관식 5번     |
+|  응답 변수명   |  타입   |  기본값 | 설명           |
+| :------------: | :-----: |  :----: | :------------- |
+|    quizNum     |  Long   |         | 퀴즈 식별자    |
+|   quizDetail   | Object  |         | 퀴즈 세부 정보 |
+| categoryEntity | Object  |         | 카테고리 정보  |
+|     userId     |  Long   |         | 제작자         |
+|   quizScore    | Integer |         | 퀴즈 점수      |
+|  quizContents  | String  |         | 문제 질문      |
+|   quizAnswer   | String  |         | 문제 정답      |
+|    choice1     | String  |         | 객관식 1번     |
+|    choice2     | String  |         | 객관식 2번     |
+|    choice3     | String  |         | 객관식 3번     |
+|    choice4     | String  |         | 객관식 4번     |
+|    choice5     | String  |         | 객관식 5번     |
 
 ```json
 {
@@ -528,20 +521,25 @@ status : 200
 
 ### Response Body
 
-|  응답 변수명   |  타입   | 필수 여부 | 기본값 | 설명           |
-| :------------: | :-----: | :-------: | :----: | :------------- |
-|    quizNum     |  Long   |     Y     |        | 퀴즈 식별자    |
-|   quizDetail   | Object  |     Y     |        | 퀴즈 세부 정보 |
-| categoryEntity | Object  |     Y     |        | 카테고리 정보  |
-|     userId     |  Long   |     Y     |        | 제작자         |
-|   quizScore    | Integer |     Y     |        | 퀴즈 점수      |
-|  quizContents  | String  |     Y     |        | 문제 질문      |
-|   quizAnswer   | String  |     Y     |        | 문제 정답      |
-|    choice1     | String  |     N     |        | 객관식 1번     |
-|    choice2     | String  |     N     |        | 객관식 2번     |
-|    choice3     | String  |     N     |        | 객관식 3번     |
-|    choice4     | String  |     N     |        | 객관식 4번     |
-|    choice5     | String  |     N     |        | 객관식 5번     |
+|  응답 변수명    |  타입   | 기본값 | 설명           |
+| :------------:  | :-----: | :----: | :------------- |
+|    quizNum      |  Long   |        | 퀴즈 식별자    |
+|   quizDetail    | Object  |        | 퀴즈 세부 정보 |
+|   answerRate    | Object  |  0.0   | 퀴즈 정답률   |
+|   trialCount    | Object  |   0    | 퀴즈 풀이 시도 수 |
+| answerUserCount | Object  |   0    | 퀴즈 정답 수 |
+| categoryEntity  | Object  |        | 카테고리 정보  |
+|   categoryNum   | Object  |        | 카테고리 식별자  |
+|  categoryName   | Object  |        | 카테고리 이름  |
+|     userId      |  Long   |        | 제작자         |
+|   quizScore     | Integer |        | 퀴즈 점수      |
+|  quizContents   | String  |        | 문제 질문      |
+|   quizAnswer    | String  |        | 문제 정답      |
+|    choice1      | String  |        | 객관식 1번     |
+|    choice2      | String  |        | 객관식 2번     |
+|    choice3      | String  |        | 객관식 3번     |
+|    choice4      | String  |        | 객관식 4번     |
+|    choice5      | String  |        | 객관식 5번     |
 
 ```json
 {
@@ -585,16 +583,13 @@ status : 200
 
 ### Request Body
 
-| 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명        |
-| :---------: | :--: | :-------: | :----: | :---------- |
-|   quizNum   | Long |     Y     |        | 퀴즈 식별자 |
-|   userId    | Long |     Y     |        | 제작자      |
+| 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명           |
+| :---------: | :--: | :-------: | :----: | :----------    |
+|   userId    | Long |     Y     |        |  작성자 아이디 |
 
-```json
-{
-    "quizNum": 1,
-    "userId": 15    
-}
+```
+ 15    
+
 ```
 
 <br/>
@@ -607,9 +602,9 @@ status : 200
 
 ### Response Body
 
-| 응답 변수명 |  타입  | 필수 여부 | 기본값 |   설명      |
-| :---------: | :----: | :-------: | :----: | :---------- |
-|   quizNum   | String |     Y     |        | 삭제 메세지 |
+| 응답 변수명 |  타입  |   설명      |
+| :---------: | :----: | :---------- |
+|   message   | String | 삭제 메세지 |
 
 ```json
 {
@@ -658,7 +653,7 @@ status : 200
 
 | 응답 변수명 |  타입   | 필수 여부 | 기본값 | 설명             |
 | :---------: | :-----: | :-------: | :----: | :--------------- |
-|   quizNum   | String  |     Y     |        | 삭제 메세지      |
+|   quizNum   | String  |     Y     |        | 문제 번호        |
 |   userId    |  Long   |     Y     |        | 문제를 푼 사용자 |
 | solveScore  |  float  |     Y     |        | 점수             |
 |  solveTime  | String  |     Y     |        | 채점 시간        |
