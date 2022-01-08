@@ -378,18 +378,6 @@ categoryNum에 해당하는 값이 없을 때, 공통 오류 처리 3에 따라 
 
 ### URL: Delete /admin/category/`<categoryNum>`
 
-### Request Body
-
-| 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명            |
-| :---------: | :--: | :-------: | :----: | :-------------- |
-| categoryNum | Long |     Y     |        | 카테고리 식별자 |
-
-```json
-{
-    "categoryNum": 1
-}
-```
-
 <br/>
 
 ### Response
