@@ -5,7 +5,7 @@
 | 메서드 | 요청 URL                       | 출력 포맷 | 설명                                             |
 | :----: | :----------------------------- | :-------: | :----------------------------------------------- |
 |  GET   | `/admin/users`                 |   json    | [admin]가입한 전체 회원의 모든 정보 호출         |
-|  GET   | `/admin/users/<username>`      |   json    | [admin]username에 해당하는 회원 권한 조회        |
+|  GET   | `/admin/users/<username>`      |   json    | [admin]username에 해당하는 회원 정보 조회        |
 |  PUT   | `/admin/activate/<username>`   |   json    | [admin]pathvariable로 전달된 유저 활성화         |
 |  PUT   | `/admin/deactivate/<username>` |   json    | [admin]pathvariable로 전달된 유저 비활성화       |
 |  POST  | `/signup`                      |   json    | username, password, nickname을 활용하여 회원가입 |
