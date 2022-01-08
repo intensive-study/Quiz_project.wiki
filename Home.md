@@ -427,8 +427,13 @@ status : 201
 |  응답 변수명   |  타입   |  기본값 | 설명           |
 | :------------: | :-----: |  :----: | :------------- |
 |    quizNum     |  Long   |         | 퀴즈 식별자    |
-|   quizDetail   | Object  |         | 퀴즈 세부 정보 |
-| categoryEntity | Object  |         | 카테고리 정보  |
+|   quizDetail    | Object  |        | 퀴즈 세부 정보    |
+|   answerRate    | float   |  0.0   | 퀴즈 정답률       |
+|   trialCount    | Integer |   0    | 퀴즈 풀이 시도 수 |
+| answerUserCount | Integer |   0    | 퀴즈 정답 수      |
+| categoryEntity  | Object  |        | 카테고리 정보     |
+|   categoryNum   |  Long   |        | 카테고리 식별자   |
+|  categoryName   | String  |        | 카테고리 이름     |
 |     userId     |  Long   |         | 제작자         |
 |   quizScore    | Integer |         | 퀴즈 점수      |
 |  quizContents  | String  |         | 문제 질문      |
@@ -524,13 +529,13 @@ status : 200
 |  응답 변수명    |  타입   | 기본값 | 설명           |
 | :------------:  | :-----: | :----: | :------------- |
 |    quizNum      |  Long   |        | 퀴즈 식별자    |
-|   quizDetail    | Object  |        | 퀴즈 세부 정보 |
-|   answerRate    | Object  |  0.0   | 퀴즈 정답률   |
-|   trialCount    | Object  |   0    | 퀴즈 풀이 시도 수 |
-| answerUserCount | Object  |   0    | 퀴즈 정답 수 |
-| categoryEntity  | Object  |        | 카테고리 정보  |
-|   categoryNum   | Object  |        | 카테고리 식별자  |
-|  categoryName   | Object  |        | 카테고리 이름  |
+|   quizDetail    | Object  |        | 퀴즈 세부 정보    |
+|   answerRate    | float   |  0.0   | 퀴즈 정답률       |
+|   trialCount    | Integer |   0    | 퀴즈 풀이 시도 수 |
+| answerUserCount | Integer |   0    | 퀴즈 정답 수      |
+| categoryEntity  | Object  |        | 카테고리 정보     |
+|   categoryNum   |  Long   |        | 카테고리 식별자   |
+|  categoryName   | String  |        | 카테고리 이름     |
 |     userId      |  Long   |        | 제작자         |
 |   quizScore     | Integer |        | 퀴즈 점수      |
 |  quizContents   | String  |        | 문제 질문      |
