@@ -618,7 +618,10 @@ Method Request body에 필수로 지정된 매개 변수가 없는 경우 “BAD
 |   userId    | Long |     Y     |        |  작성자 아이디 |
 
 ```
- 15    
+{
+    "userId":"15"
+}
+ 
 ```
 
 <br/>
