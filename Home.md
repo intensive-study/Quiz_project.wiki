@@ -68,7 +68,7 @@ Request body가 필요한 API의 내용을 기록했습니다.
 ### Response
 
 ```
-status : 200
+status : 201
 ```
 
 ### Response Body
