@@ -708,13 +708,13 @@ status : 200
 
 ### Response Body
 
-| 응답 변수명 |  타입   | 필수 여부 | 기본값 | 설명             |
-| :---------: | :-----: | :-------: | :----: | :--------------- |
-|   quizNum   | String  |     Y     |        | 문제 번호        |
-|   userId    |  Long   |     Y     |        | 문제를 푼 사용자 |
-| solveScore  |  float  |     Y     |        | 점수             |
-|  solveTime  | String  |     Y     |        | 채점 시간        |
-|   solved    | boolean |     Y     |        | 정답여부         |
+| 응답 변수명 |  타입   | 기본값 | 설명             |
+| :---------: | :-----: | :----: | :--------------- |
+|   quizNum   | String  |        | 문제 번호        |
+|   userId    |  Long   |        | 문제를 푼 사용자 |
+| solveScore  |  float  |        | 점수             |
+|  solveTime  | String  |        | 채점 시간        |
+|   solved    | boolean |        | 정답여부         |
 
 ```json
 {
