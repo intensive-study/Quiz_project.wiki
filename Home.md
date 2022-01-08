@@ -383,14 +383,8 @@ status : 200
 
 ### Response Body
 
-| 응답 변수명 |  타입  |  설명        |
-| :---------: | :----: |  :---------- |
-| message     | String |  삭제 메세지 |
-
 ```json
-{
-    "category id : 1{#categoryNum} 삭제 완료",
-}
+"category id : 1{#categoryNum} 삭제 완료"
 ```
 ### 오류 처리 1
 
@@ -622,7 +616,6 @@ Method Request body에 필수로 지정된 매개 변수가 없는 경우 “BAD
 
 ```
  15    
-
 ```
 
 <br/>
@@ -635,14 +628,8 @@ status : 200
 
 ### Response Body
 
-| 응답 변수명 |  타입  |   설명      |
-| :---------: | :----: | :---------- |
-|   message   | String | 삭제 메세지 |
-
 ```json
-{
-    "quiz id : 1{#quizNum} 삭제 완료",
-}
+"quiz id : 1{#quizNum} 삭제 완료"
 ```
 ### 오류 처리 1
 
