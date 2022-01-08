@@ -36,6 +36,14 @@
 
 Request body가 필요한 API의 내용을 기록했습니다.
 
+### 공통 Header (회원가입/로그인 제외)
+
+|     항목      |        값        |      설명      |
+| :-----------: | :--------------: | :------------: |
+| Content-Type  | application/json | JSON 형식 사용 |
+| Authorization |       JWT        |      JWT       |
+
+
 ## 2-1. 회원가입
 
 ### URL: POST /signup
@@ -95,12 +103,6 @@ status : 200
 
 ### URL: POST /login
 
-### Header
-
-|     항목      |        값        |      설명      |
-| :-----------: | :--------------: | :------------: |
-| Content-Type  | application/json | JSON 형식 사용 |
-| Authorization |       JWT        |      JWT       |
 
 ### Request Body
 
@@ -143,13 +145,6 @@ status : 200
 
 ### URL: PUT /admin/activate/{username}
 
-### Header
-
-|     항목      |        값        |      설명      |
-| :-----------: | :--------------: | :------------: |
-| Content-Type  | application/json | JSON 형식 사용 |
-| Authorization |       JWT        |      JWT       |
-
 ### Request Body
 
 | 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명 |
@@ -187,13 +182,6 @@ status : 200
 ## 2-4. 계정 비활성화(관리자 권한)
 
 ### URL: PUT /admin/deactivate/{username}
-
-### Header
-
-|     항목      |        값        |      설명      |
-| :-----------: | :--------------: | :------------: |
-| Content-Type  | application/json | JSON 형식 사용 |
-| Authorization |       JWT        |      JWT       |
 
 ### Request Body
 
@@ -234,13 +222,6 @@ status : 201
 ## 2-5. 카테고리 추가
 
 ### URL: POST /quiz/category
-
-### Header
-
-|     항목      |        값        |      설명      |
-| :-----------: | :--------------: | :------------: |
-| Content-Type  | application/json | JSON 형식 사용 |
-| Authorization |       JWT        |      JWT       |
 
 ### Request Body
 
@@ -293,13 +274,6 @@ status : 201
 
 ### URL: POST /quiz/category
 
-### Header
-
-|     항목      |        값        |      설명      |
-| :-----------: | :--------------: | :------------: |
-| Content-Type  | application/json | JSON 형식 사용 |
-| Authorization |       JWT        |      JWT       |
-
 ### Request Body
 
 | 요청 변수명  |  타입  | 필수 여부 | 기본값 | 설명            |
@@ -350,13 +324,6 @@ categoryNum에 해당하는 값이 없을 때, 공통 오류 처리 3에 따라 
 
 ### URL: Delete /admin/category/`<categoryNum>`
 
-### Header
-
-|     항목      |        값        |      설명      |
-| :-----------: | :--------------: | :------------: |
-| Content-Type  | application/json | JSON 형식 사용 |
-| Authorization |       JWT        |      JWT       |
-
 ### Request Body
 
 | 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명            |
@@ -401,13 +368,6 @@ categoryNum에 해당하는 값이 없을 때, 공통 오류 처리 3에 따라 
 ## 2-8. 퀴즈 생성
 
 ### URL: Post /quiz
-
-### Header
-
-|     항목      |        값        |      설명      |
-| :-----------: | :--------------: | :------------: |
-| Content-Type  | application/json | JSON 형식 사용 |
-| Authorization |       JWT        |      JWT       |
 
 ### Request Body
 
@@ -510,13 +470,6 @@ Method Request body에 필수로 지정된 매개 변수가 없는 경우 “BAD
 ## 2-9. 퀴즈 내용 변경
 
 ### URL: Post /quiz
-
-### Header
-
-|     항목      |        값        |      설명      |
-| :-----------: | :--------------: | :------------: |
-| Content-Type  | application/json | JSON 형식 사용 |
-| Authorization |       JWT        |      JWT       |
 
 ### Request Body
 
@@ -624,13 +577,6 @@ Method Request body에 필수로 지정된 매개 변수가 없는 경우 “BAD
 
 ### URL: Delete /quiz/`<quizNum>`
 
-### Header
-
-|     항목      |        값        |      설명      |
-| :-----------: | :--------------: | :------------: |
-| Content-Type  | application/json | JSON 형식 사용 |
-| Authorization |       JWT        |      JWT       |
-
 ### Request Body
 
 | 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명           |
@@ -674,13 +620,6 @@ status : 200
 ## 2-11. 답안지 제출
 
 ### URL: Post /user/solution
-
-### Header
-
-|     항목      |        값        |      설명      |
-| :-----------: | :--------------: | :------------: |
-| Content-Type  | application/json | JSON 형식 사용 |
-| Authorization |       JWT        |      JWT       |
 
 ### Request Body
 
