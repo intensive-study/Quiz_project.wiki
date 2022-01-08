@@ -620,7 +620,7 @@ status : 200
 
 ## 2-11. 답안지 제출
 
-### URL: Post /user/solution
+### URL: Post quiz/user/solution
 
 ### Request Body
 
