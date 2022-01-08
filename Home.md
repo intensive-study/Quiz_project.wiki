@@ -148,33 +148,38 @@ status : 200
 
 ### Request Body
 
-| 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명 |
-| :---------: | :--: | :-------: | :----: | :--- |
-|             |      |           |        |      |
-
-```json
-{
-    "categoryNum": 1
-}
-```
-
 <br/>
 
 ### Response
 
 ```
-status : 200
+status : 201
 ```
 
 ### Response Body
 
-| 응답 변수명 | 타입 | 필수 여부 | 기본값 | 설명 |
-| :---------: | :--: | :-------: | :----: | :--- |
-|             |      |           |        |      |
+|   응답 변수명   |  타입   | 필수 여부 | 기본값 | 설명                  |
+| :-------------: | :-----: | :-------: | :----: | :-------------------- |
+|    username     | String  |     Y     |        | 사용자 이름           |
+|    password     | String  |     Y     |        | 사용자 비밀번호       |
+|    nickname     | String  |     N     |        | 사용자 별명           |
+|    activated    | Boolean |     Y     |  true  | 사용자 계정 활성 여부 |
+|   totalScore    | Double  |     Y     |  0.0   | 사용자 통합 점수      |
+| authorityDtoSet |   Set   |     Y     |        | 사용자의 권한정보     |
+
 
 ```json
 {
-    
+    "username": "나의 이름",
+    "password": "암호화된 나의 비밀번호",
+	"nickname": "나의 별명",
+    "activated": true,
+    "totalScore": 0.0,
+    "authorityDtoSet": [
+        {
+            "authorityName": "ROLE_USER"
+        }
+    ]
 }
 ```
 
@@ -183,19 +188,6 @@ status : 200
 ## 2-4. 계정 비활성화(관리자 권한)
 
 ### URL: PUT /admin/deactivate/{username}
-
-### Request Body
-
-| 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명 |
-| :---------: | :--: | :-------: | :----: | :--- |
-|             |      |           |        |      |
-|             |      |           |        |      |
-
-```json
-{
-    
-}
-```
 
 <br/>
 
@@ -207,14 +199,28 @@ status : 201
 
 ### Response Body
 
-| 응답 변수명 | 타입 | 필수 여부 | 기본값 | 설명 |
-| :---------: | :--: | :-------: | :----: | :--- |
-|             |      |           |        |      |
-|             |      |           |        |      |
+|   응답 변수명   |  타입   | 필수 여부 | 기본값 | 설명                  |
+| :-------------: | :-----: | :-------: | :----: | :-------------------- |
+|    username     | String  |     Y     |        | 사용자 이름           |
+|    password     | String  |     Y     |        | 사용자 비밀번호       |
+|    nickname     | String  |     N     |        | 사용자 별명           |
+|    activated    | Boolean |     Y     |  true  | 사용자 계정 활성 여부 |
+|   totalScore    | Double  |     Y     |  0.0   | 사용자 통합 점수      |
+| authorityDtoSet |   Set   |     Y     |        | 사용자의 권한정보     |
+
 
 ```json
 {
-    
+    "username": "나의 이름",
+    "password": "암호화된 나의 비밀번호",
+	"nickname": "나의 별명",
+    "activated": true,
+    "totalScore": 0.0,
+    "authorityDtoSet": [
+        {
+            "authorityName": "ROLE_USER"
+        }
+    ]
 }
 ```
 
