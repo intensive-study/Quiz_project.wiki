@@ -11,6 +11,7 @@
 |  POST  | `/signup`                      |   json    | username, password, nickname을 활용하여 회원가입 |
 |  POST  | `/login`                       |   json    | username, password, nickname을 활용하여 로그인 |
 |  GET   | `/users/me`                    |   json    | 로그인한 회원(본인)의 정보 조회                  |
+|  POST  | `/users/me`                    |   json    | 로그인한 회원(본인)의 정보(username, password, nickname, activated) 수정|
 |  GET   | `/users/ranking`               |   json    | 전체 회원들의 점수 랭킹 조회                     |
 
 ## 1-2. Quiz Service
@@ -142,8 +143,38 @@ status : 200
 ```
 
 <br/>
+## 2-3. 회원 정보 수정
 
-## 2-3. 계정 활성화(관리자 권한)
+### URL: PUT /users/me
+
+<br/>
+
+### Response
+```
+status : 201
+```
+
+### Response Body
+
+|   응답 변수명   |  타입   | 필수 여부 | 기본값 | 설명                  |
+| :-------------: | :-----: | :-------: | :----: | :-------------------- |
+|    username     | String  |     Y     |        | 사용자 이름           |
+|    password     | String  |     Y     |        | 사용자 비밀번호       |
+|    nickname     | String  |     N     |        | 사용자 별명           |
+|    activated    | Boolean |     Y     |  true  | 사용자 계정 활성 여부 |
+
+
+```json
+{
+    "username": "나의 이름",
+    "password": "암호화된 나의 비밀번호",
+	"nickname": "나의 별명",
+    "activated": true,
+}
+```
+
+<br/>
+## 2-4. 계정 활성화(관리자 권한)
 
 ### URL: PUT /admin/activate/{username}
 
@@ -183,7 +214,7 @@ status : 201
 
 <br/>
 
-## 2-4. 계정 비활성화(관리자 권한)
+## 2-5. 계정 비활성화(관리자 권한)
 
 ### URL: PUT /admin/deactivate/{username}
 
@@ -224,7 +255,8 @@ status : 201
 
 <br/>
 
-## 2-5. 카테고리 추가
+
+## 2-6. 카테고리 추가
 
 ### URL: POST /quiz/category
 
@@ -275,7 +307,7 @@ status : 201
 
 <br/>
 
-## 2-6. 카테고리 변경
+## 2-7. 카테고리 변경
 
 ### URL: POST /quiz/category
 
@@ -325,7 +357,7 @@ categoryNum에 해당하는 값이 없을 때, 공통 오류 처리 3에 따라 
 
 <br/>
 
-## 2-7. 카테고리 삭제
+## 2-8. 카테고리 삭제
 
 ### URL: Delete /admin/category/`<categoryNum>`
 
@@ -370,7 +402,7 @@ categoryNum에 해당하는 값이 없을 때, 공통 오류 처리 3에 따라 
 
 <br/>
 
-## 2-8. 퀴즈 생성
+## 2-9. 퀴즈 생성
 
 ### URL: Post /quiz
 
@@ -472,7 +504,7 @@ Method Request body에 필수로 지정된 매개 변수가 없는 경우 “BAD
 
 <br/>
 
-## 2-9. 퀴즈 내용 변경
+## 2-10. 퀴즈 내용 변경
 
 ### URL: Put /quiz
 
@@ -578,7 +610,7 @@ Method Request body에 필수로 지정된 매개 변수가 없는 경우 “BAD
 
 <br/>
 
-## 2-10. 퀴즈 삭제
+## 2-11. 퀴즈 삭제
 
 ### URL: Delete /quiz/`<quizNum>`
 
