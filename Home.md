@@ -143,15 +143,32 @@ status : 200
 ```
 
 <br/>
+
 ## 2-3. 회원 정보 수정
 
 ### URL: PUT /users/me
 
-<br/>
+### Request Body
+
+| 요청 변수명 | 타입    | 필수 여부 | 기본값 | 설명            |
+| ----------- | ------- | --------- | ------ | --------------- |
+| username    | String  | Y         |        | 사용자 이름     |
+| password    | String  | Y         |        | 사용자 비밀번호 |
+| nickname    | String  | Y         |        | 사용자 별명     |
+| activated   | boolean | Y         |  true      | 계정 활성 여부  |
+
+```
+{
+    "username": "새 사용자이름",
+    "password" : "새 비밀번호",
+    "nickname" : "새 별명",
+    "activated" : true
+}
+```
 
 ### Response
 ```
-status : 201
+status : 200
 ```
 
 ### Response Body
@@ -174,11 +191,11 @@ status : 201
 ```
 
 <br/>
+
 ## 2-4. 계정 활성화(관리자 권한)
 
 ### URL: PUT /admin/activate/{username}
 
-<br/>
 
 ### Response
 ```
