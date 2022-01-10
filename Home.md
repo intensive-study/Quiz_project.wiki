@@ -411,7 +411,6 @@ categoryNum에 해당하는 값이 없을 때, 공통 오류 처리 3에 따라 
 | 요청 변수명  |  타입   | 필수 여부 | 기본값 | 설명                   |
 | :----------: | :-----: | :-------: | :----: | :--------------------- |
 | categoryNum  |  Long   |     Y     |        | 퀴즈가 소속될 카테고리 |
-|    userId    |  Long   |     Y     |        | 제작자                 |
 |  quizScore   | Integer |     Y     |        | 퀴즈 점수              |
 | quizContents | String  |     Y     |        | 문제 질문              |
 |  quizAnswer  | String  |     Y     |        | 문제 정답              |
@@ -424,7 +423,6 @@ categoryNum에 해당하는 값이 없을 때, 공통 오류 처리 3에 따라 
 ```json
 {
     "categoryNum": 4,
-    "userId": 15,
     "quizScore": 5,
     "quizContents": "Python에 대한 설명 중 틀린 것은?",
     "quizAnswer": "1. python은 컴파일 언어다.",
@@ -512,7 +510,6 @@ Method Request body에 필수로 지정된 매개 변수가 없는 경우 “BAD
 | :----------: | :-----: | :-------: | :----: | :--------------------- |
 |   quizNum    |  Long   |     Y     |        | 퀴즈 식별자            |
 | categoryNum  |  Long   |     Y     |        | 퀴즈가 소속될 카테고리 |
-|    userId    |  Long   |     Y     |        | 제작자                 |
 |  quizScore   | Integer |     Y     |        | 퀴즈 점수              |
 | quizContents | String  |     Y     |        | 문제 질문              |
 |  quizAnswer  | String  |     Y     |        | 문제 정답              |
@@ -526,7 +523,6 @@ Method Request body에 필수로 지정된 매개 변수가 없는 경우 “BAD
 {
     "quizNum": 1,
     "categoryNum": 4,
-    "userId": 15,
     "quizScore": 10,
     "quizContents": "Python에 대한 설명 중 틀린 것은?",
     "quizAnswer": "1. python은 컴파일 언어다.",
@@ -611,19 +607,6 @@ Method Request body에 필수로 지정된 매개 변수가 없는 경우 “BAD
 ## 2-11. 퀴즈 삭제
 
 ### URL: Delete /quiz/`<quizNum>`
-
-### Request Body
-
-| 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명           |
-| :---------: | :--: | :-------: | :----: | :----------    |
-|   userId    | Long |     Y     |        |  작성자 아이디 |
-
-```
-{
-    "userId":"15"
-}
- 
-```
 
 <br/>
 
